@@ -1,0 +1,82 @@
+[ {
+  "id" : "b2c3d4e5-0002-0000-0000-000000000002",
+  "isbn" : "978-0-452-28424-1",
+  "title" : "Animal Farm",
+  "authorId" : "a1b2c3d4-0001-0000-0000-000000000001",
+  "genre" : "Political Satire",
+  "publishedYear" : 1945,
+  "totalCopies" : 4,
+  "availableCopies" : 4
+}, {
+  "id" : "b2c3d4e5-0002-0000-0000-000000000003",
+  "isbn" : "978-0-439-70818-8",
+  "title" : "Harry Potter and the Sorcerer's Stone",
+  "authorId" : "a1b2c3d4-0001-0000-0000-000000000002",
+  "genre" : "Fantasy",
+  "publishedYear" : 1997,
+  "totalCopies" : 6,
+  "availableCopies" : 5
+}, {
+  "id" : "b2c3d4e5-0002-0000-0000-000000000004",
+  "isbn" : "978-0-439-13635-5",
+  "title" : "Harry Potter and the Goblet of Fire",
+  "authorId" : "a1b2c3d4-0001-0000-0000-000000000002",
+  "genre" : "Fantasy",
+  "publishedYear" : 2000,
+  "totalCopies" : 5,
+  "availableCopies" : 5
+}, {
+  "id" : "b2c3d4e5-0002-0000-0000-000000000005",
+  "isbn" : "978-0-441-01359-7",
+  "title" : "Dune",
+  "authorId" : "a1b2c3d4-0001-0000-0000-000000000003",
+  "genre" : "Science Fiction",
+  "publishedYear" : 1965,
+  "totalCopies" : 3,
+  "availableCopies" : 2
+}, {
+  "id" : "b2c3d4e5-0002-0000-0000-000000000006",
+  "isbn" : "978-9-770000-000011",
+  "title" : "Palace Walk",
+  "authorId" : "a1b2c3d4-0001-0000-0000-000000000004",
+  "genre" : "Historical Fiction",
+  "publishedYear" : 1956,
+  "totalCopies" : 4,
+  "availableCopies" : 3
+}, {
+  "id" : "b2c3d4e5-0002-0000-0000-000000000007",
+  "isbn" : "978-9-770000-000022",
+  "title" : "Midaq Alley",
+  "authorId" : "a1b2c3d4-0001-0000-0000-000000000004",
+  "genre" : "Literary Fiction",
+  "publishedYear" : 1947,
+  "totalCopies" : 3,
+  "availableCopies" : 3
+}, {
+  "id" : "b2c3d4e5-0002-0000-0000-000000000008",
+  "isbn" : "978-0-14-028.329-7",
+  "title" : "Crime and Punishment",
+  "authorId" : "a1b2c3d4-0001-0000-0000-000000000005",
+  "genre" : "Psychological Fiction",
+  "publishedYear" : 1866,
+  "totalCopies" : 4,
+  "availableCopies" : 2
+}, {
+  "id" : "b2c3d4e5-0002-0000-0000-000000000009",
+  "isbn" : "978-0-374-52862-2",
+  "title" : "One Hundred Years of Solitude",
+  "authorId" : "a1b2c3d4-0001-0000-0000-000000000006",
+  "genre" : "Magical Realism",
+  "publishedYear" : 1967,
+  "totalCopies" : 3,
+  "availableCopies" : 2
+}, {
+  "id" : "b2c3d4e5-0002-0000-0000-000000000010",
+  "isbn" : "978-1-400-03341-6",
+  "title" : "Beloved",
+  "authorId" : "a1b2c3d4-0001-0000-0000-000000000007",
+  "genre" : "Historical Fiction",
+  "publishedYear" : 1987,
+  "totalCopies" : 3,
+  "availableCopies" : 3
+} ]

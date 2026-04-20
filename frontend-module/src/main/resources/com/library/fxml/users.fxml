@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.library.controller.UsersController"
+      spacing="20">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox HBox.hgrow="ALWAYS" spacing="4">
+            <Label text="Users" styleClass="page-title"/>
+            <Label text="Manage library members and librarians" styleClass="page-subtitle"/>
+        </VBox>
+        <Button text="+ Register User" styleClass="btn-primary" onAction="#openAddUser"/>
+    </HBox>
+
+    <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colUserName"  text="Name"       prefWidth="180"/>
+            <TableColumn fx:id="colEmail"     text="Email"      prefWidth="200"/>
+            <TableColumn fx:id="colPhone"     text="Phone"      prefWidth="130"/>
+            <TableColumn fx:id="colRole"      text="Role"       prefWidth="100"/>
+            <TableColumn fx:id="colRegDate"   text="Registered" prefWidth="110"/>
+            <TableColumn fx:id="colUserActions" text="Actions"  prefWidth="110"/>
+        </columns>
+    </TableView>
+
+    <VBox fx:id="userForm" styleClass="form-panel" spacing="16"
+          managed="false" visible="false">
+        <Label text="User Details" styleClass="page-subtitle"/>
+        <HBox spacing="12">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="NAME"  styleClass="form-label"/>
+                <TextField fx:id="fieldUserName"  promptText="Full name"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="EMAIL" styleClass="form-label"/>
+                <TextField fx:id="fieldEmail" promptText="user@example.com"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="12">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="PHONE" styleClass="form-label"/>
+                <TextField fx:id="fieldPhone" promptText="+20 ..."/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="ROLE" styleClass="form-label"/>
+                <ComboBox fx:id="roleCombo" maxWidth="Infinity"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="12">
+            <Button text="Register" styleClass="btn-primary" onAction="#saveUser"/>
+            <Button text="Cancel"   styleClass="btn-danger"  onAction="#cancelForm"/>
+        </HBox>
+    </VBox>
+
+</VBox>

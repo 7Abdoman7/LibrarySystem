@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.library.controller.LoansController"
+      spacing="20">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox HBox.hgrow="ALWAYS" spacing="4">
+            <Label text="Loans" styleClass="page-title"/>
+            <Label text="Track borrows and returns" styleClass="page-subtitle"/>
+        </VBox>
+        <Button text="+ New Loan" styleClass="btn-primary" onAction="#openNewLoan"/>
+    </HBox>
+
+    <!-- Filter tabs -->
+    <HBox spacing="8">
+        <Button fx:id="btnAll"      text="All"      styleClass="nav-button, active" onAction="#filterAll"/>
+        <Button fx:id="btnActive"   text="Active"   styleClass="nav-button"         onAction="#filterActive"/>
+        <Button fx:id="btnOverdue"  text="Overdue"  styleClass="nav-button"         onAction="#filterOverdue"/>
+        <Button fx:id="btnReturned" text="Returned" styleClass="nav-button"         onAction="#filterReturned"/>
+    </HBox>
+
+    <TableView fx:id="loansTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colUser"       text="User"        prefWidth="160"/>
+            <TableColumn fx:id="colBook"       text="Book"        prefWidth="200"/>
+            <TableColumn fx:id="colBorrow"     text="Borrowed"    prefWidth="110"/>
+            <TableColumn fx:id="colDue"        text="Due"         prefWidth="110"/>
+            <TableColumn fx:id="colReturn"     text="Returned"    prefWidth="110"/>
+            <TableColumn fx:id="colLoanStatus" text="Status"      prefWidth="100"/>
+            <TableColumn fx:id="colAction"     text="Action"      prefWidth="110"/>
+        </columns>
+    </TableView>
+
+    <!-- New Loan Form -->
+    <VBox fx:id="loanForm" styleClass="form-panel" spacing="16"
+          managed="false" visible="false">
+        <Label text="New Loan" styleClass="page-subtitle"/>
+        <HBox spacing="12">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="USER" styleClass="form-label"/>
+                <ComboBox fx:id="userCombo" maxWidth="Infinity" promptText="Select user"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="BOOK" styleClass="form-label"/>
+                <ComboBox fx:id="bookCombo" maxWidth="Infinity" promptText="Select available book"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="12">
+            <Button text="Borrow"  styleClass="btn-primary" onAction="#submitLoan"/>
+            <Button text="Cancel"  styleClass="btn-danger"  onAction="#cancelLoanForm"/>
+        </HBox>
+    </VBox>
+
+</VBox>

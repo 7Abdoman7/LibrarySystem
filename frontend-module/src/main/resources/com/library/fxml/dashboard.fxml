@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.library.controller.DashboardController"
+      spacing="24">
+
+    <VBox spacing="4">
+        <Label text="Dashboard" styleClass="page-title"/>
+        <Label text="Overview of your library system" styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- Stat Cards Row -->
+    <HBox spacing="16">
+        <VBox styleClass="stat-card" spacing="8" HBox.hgrow="ALWAYS">
+            <Label fx:id="lblTotalBooks" text="0" styleClass="stat-number"/>
+            <Label text="Total Books" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" spacing="8" HBox.hgrow="ALWAYS">
+            <Label fx:id="lblAvailableBooks" text="0" styleClass="stat-number"/>
+            <Label text="Available" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" spacing="8" HBox.hgrow="ALWAYS">
+            <Label fx:id="lblActiveLoans" text="0" styleClass="stat-number"/>
+            <Label text="Active Loans" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" spacing="8" HBox.hgrow="ALWAYS">
+            <Label fx:id="lblTotalUsers" text="0" styleClass="stat-number"/>
+            <Label text="Registered Users" styleClass="stat-label"/>
+        </VBox>
+    </HBox>
+
+    <!-- Recent Loans Table -->
+    <VBox spacing="12" VBox.vgrow="ALWAYS">
+        <Label text="Recent Loans" styleClass="page-subtitle"/>
+        <TableView fx:id="recentLoansTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colLoanUser"   text="User"        prefWidth="160"/>
+                <TableColumn fx:id="colLoanBook"   text="Book"        prefWidth="220"/>
+                <TableColumn fx:id="colBorrowDate" text="Borrow Date" prefWidth="120"/>
+                <TableColumn fx:id="colDueDate"    text="Due Date"    prefWidth="120"/>
+                <TableColumn fx:id="colStatus"     text="Status"      prefWidth="100"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+</VBox>

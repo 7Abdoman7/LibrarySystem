@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.library.controller.AuthorsController"
+      spacing="20">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox HBox.hgrow="ALWAYS" spacing="4">
+            <Label text="Authors" styleClass="page-title"/>
+            <Label text="Manage author profiles" styleClass="page-subtitle"/>
+        </VBox>
+        <Button text="+ Add Author" styleClass="btn-primary" onAction="#openAddAuthor"/>
+    </HBox>
+
+    <TextField fx:id="searchField" promptText="Search by name…"
+               onKeyReleased="#onSearch" prefWidth="300"/>
+
+    <TableView fx:id="authorsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colName"        text="Name"        prefWidth="200"/>
+            <TableColumn fx:id="colNationality" text="Nationality" prefWidth="140"/>
+            <TableColumn fx:id="colBio"         text="Bio"         prefWidth="320"/>
+            <TableColumn fx:id="colAuthorActions" text="Actions"   prefWidth="140"/>
+        </columns>
+    </TableView>
+
+    <VBox fx:id="authorForm" styleClass="form-panel" spacing="16"
+          managed="false" visible="false">
+        <Label text="Author Details" styleClass="page-subtitle"/>
+        <HBox spacing="12">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="NAME" styleClass="form-label"/>
+                <TextField fx:id="fieldName" promptText="Full name"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="NATIONALITY" styleClass="form-label"/>
+                <TextField fx:id="fieldNationality" promptText="e.g. Egyptian"/>
+            </VBox>
+        </HBox>
+        <VBox spacing="6">
+            <Label text="BIO" styleClass="form-label"/>
+            <TextField fx:id="fieldBio" promptText="Short biography"/>
+        </VBox>
+        <HBox spacing="12">
+            <Button text="Save"   styleClass="btn-primary" onAction="#saveAuthor"/>
+            <Button text="Cancel" styleClass="btn-danger"  onAction="#cancelForm"/>
+        </HBox>
+    </VBox>
+
+</VBox>
