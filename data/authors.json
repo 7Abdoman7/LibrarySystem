@@ -1,0 +1,26 @@
+[
+  {
+    "id": "author-1",
+    "name": "George Orwell",
+    "bio": "English novelist and essayist known for his sharp criticism of totalitarianism and his support of democratic socialism.",
+    "nationality": "British"
+  },
+  {
+    "id": "author-2",
+    "name": "J.K. Rowling",
+    "bio": "British author best known for writing the Harry Potter fantasy series, which has sold over 500 million copies worldwide.",
+    "nationality": "British"
+  },
+  {
+    "id": "author-3",
+    "name": "Frank Herbert",
+    "bio": "American science fiction author best known for the Dune series, exploring ecology, politics, and human evolution.",
+    "nationality": "American"
+  },
+  {
+    "id": "author-4",
+    "name": "Fyodor Dostoevsky",
+    "bio": "Russian novelist whose works explore human psychology in the context of the troubled political, social, and spiritual atmosphere of 19th-century Russia.",
+    "nationality": "Russian"
+  }
+]

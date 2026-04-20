@@ -1,0 +1,38 @@
+[
+  {
+    "id": "loan-1",
+    "userId": "user-2",
+    "bookId": "book-1",
+    "borrowDate": "2026-04-01",
+    "dueDate": "2026-04-15",
+    "returnDate": "2026-04-13",
+    "status": "RETURNED"
+  },
+  {
+    "id": "loan-2",
+    "userId": "user-3",
+    "bookId": "book-3",
+    "borrowDate": "2026-04-10",
+    "dueDate": "2026-04-24",
+    "returnDate": null,
+    "status": "ACTIVE"
+  },
+  {
+    "id": "loan-3",
+    "userId": "user-4",
+    "bookId": "book-4",
+    "borrowDate": "2026-03-25",
+    "dueDate": "2026-04-08",
+    "returnDate": null,
+    "status": "OVERDUE"
+  },
+  {
+    "id": "loan-4",
+    "userId": "user-2",
+    "bookId": "book-5",
+    "borrowDate": "2026-04-15",
+    "dueDate": "2026-04-29",
+    "returnDate": null,
+    "status": "ACTIVE"
+  }
+]

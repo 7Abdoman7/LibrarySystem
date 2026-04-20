@@ -43,10 +43,10 @@ public class MainController {
         UserRepositoryImpl  userRepo   = new UserRepositoryImpl();
         LoanRepositoryImpl  loanRepo   = new LoanRepositoryImpl();
 
-        this.bookService   = new BookService(bookRepo);
+        this.bookService   = new BookService(bookRepo, authorRepo);
         this.authorService = new AuthorService(authorRepo);
         this.userService   = new UserService(userRepo);
-        this.loanService   = new LoanService(loanRepo, bookRepo);
+        this.loanService   = new LoanService(loanRepo, bookRepo, userRepo);
     }
 
     @FXML

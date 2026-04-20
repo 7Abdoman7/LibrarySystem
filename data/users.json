@@ -1,0 +1,34 @@
+[
+  {
+    "id": "user-1",
+    "name": "Alice Johnson",
+    "email": "alice.johnson@example.com",
+    "phone": "555-1001",
+    "role": "LIBRARIAN",
+    "registeredAt": "2024-01-15"
+  },
+  {
+    "id": "user-2",
+    "name": "Bob Smith",
+    "email": "bob.smith@example.com",
+    "phone": "555-1002",
+    "role": "MEMBER",
+    "registeredAt": "2024-03-10"
+  },
+  {
+    "id": "user-3",
+    "name": "Clara Davis",
+    "email": "clara.davis@example.com",
+    "phone": "555-1003",
+    "role": "MEMBER",
+    "registeredAt": "2024-06-22"
+  },
+  {
+    "id": "user-4",
+    "name": "Daniel Lee",
+    "email": "daniel.lee@example.com",
+    "phone": "555-1004",
+    "role": "MEMBER",
+    "registeredAt": "2025-01-05"
+  }
+]
