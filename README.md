@@ -29,11 +29,10 @@ mvn clean install
 ```
 
 ### 2. Run the Application
-The main entry point is located in the `frontend-module`. You can run it using the Maven exec plugin:
+The main entry point is located in the `frontend-module`. Run it with the JavaFX Maven plugin:
 
-#### Using Maven:
 ```bash
-mvn -pl frontend-module exec:java -Dexec.mainClass="com.library.app.Main"
+mvn -pl frontend-module javafx:run
 ```
 
 #### Running the JAR:
@@ -44,7 +43,16 @@ java -jar frontend-module/target/frontend-module-1.0-SNAPSHOT.jar
 *Note: Ensure your environment is configured for JavaFX if running the JAR directly.*
 
 ## Configuration
-The system uses JSON files for data persistence, located in `frontend-module/data/`:
+The system stores JSON data in:
+- `data/` at the project root when running from this repository.
+- `~/.library-system/data/` as a fallback outside the project tree.
+
+You can override the data directory explicitly with:
+```bash
+mvn -pl frontend-module javafx:run -Dlibrary.data.dir=/absolute/path/to/data
+```
+
+The following files are created in the active data directory:
 - `authors.json`
 - `books.json`
 - `loans.json`

@@ -3,6 +3,7 @@ package com.library.data.repository.impl;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.library.data.model.User;
 import com.library.data.repository.UserRepository;
+import com.library.data.util.DataPathResolver;
 import com.library.data.util.JsonFileHandler;
 
 import java.util.List;
@@ -11,7 +12,7 @@ import java.util.stream.Collectors;
 
 public class UserRepositoryImpl implements UserRepository {
 
-    private static final String FILE_PATH = "data/users.json";
+    private static final String FILE_PATH = DataPathResolver.resolve("users.json");
     private final JsonFileHandler<User> handler;
 
     public UserRepositoryImpl() {

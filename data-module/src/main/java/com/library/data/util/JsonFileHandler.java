@@ -38,7 +38,10 @@ public class JsonFileHandler<T> {
     private void ensureFileExists() {
         try {
             if (!file.exists()) {
-                file.getParentFile().mkdirs();
+                File parent = file.getParentFile();
+                if (parent != null) {
+                    parent.mkdirs();
+                }
                 mapper.writeValue(file, new ArrayList<>());
                 log.info("Created data file: {}", file.getAbsolutePath());
             }

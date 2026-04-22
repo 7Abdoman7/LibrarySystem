@@ -11,11 +11,9 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 public class LoansController {
 
@@ -42,12 +40,14 @@ public class LoansController {
     private UserService    userService;
     private ObservableList<LoanDTO> masterList;
     private Button activeFilter;
+    private LoanStatus activeStatusFilter;
 
     public void init(LoanService loanService, BookService bookService, UserService userService) {
         this.loanService = loanService;
         this.bookService = bookService;
         this.userService = userService;
         activeFilter = btnAll;
+        activeStatusFilter = null;
 
         colUser.setCellValueFactory(  d -> new SimpleStringProperty(d.getValue().getUserName()));
         colBook.setCellValueFactory(  d -> new SimpleStringProperty(d.getValue().getBookTitle()));
@@ -110,9 +110,13 @@ public class LoansController {
         User    user = userCombo.getValue();
         BookDTO book = bookCombo.getValue();
         if (user == null || book == null) return;
-        loanService.borrowBook(user.getId(), book.getId());
-        cancelLoanForm();
-        refresh();
+        try {
+            loanService.borrowBook(user.getId(), book.getId());
+            cancelLoanForm();
+            refresh();
+        } catch (RuntimeException ex) {
+            showError(ex.getMessage());
+        }
     }
 
     @FXML private void cancelLoanForm() {
@@ -131,15 +135,29 @@ public class LoansController {
         if (activeFilter != null) activeFilter.getStyleClass().remove("active");
         btn.getStyleClass().add("active");
         activeFilter = btn;
-        if (status == null) {
+        activeStatusFilter = status;
+        if (activeStatusFilter == null) {
             loansTable.setItems(masterList);
         } else {
-            loansTable.setItems(masterList.filtered(l -> l.getStatus() == status));
+            loansTable.setItems(masterList.filtered(l -> l.getStatus() == activeStatusFilter));
         }
     }
 
     private void refresh() {
-        masterList = FXCollections.observableArrayList(loanService.getActiveLoans());
+        masterList = FXCollections.observableArrayList(loanService.getAllLoans());
         loansTable.setItems(masterList);
+        userCombo.setItems(FXCollections.observableArrayList(userService.getAllUsers()));
+        bookCombo.setItems(FXCollections.observableArrayList(
+                bookService.getAllBooks().stream()
+                        .filter(book -> book.getAvailableCopies() > 0)
+                        .toList()));
+        setFilter(activeFilter == null ? btnAll : activeFilter, activeStatusFilter);
+    }
+
+    private void showError(String message) {
+        Alert alert = new Alert(AlertType.ERROR);
+        alert.setHeaderText("Unable to create loan");
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

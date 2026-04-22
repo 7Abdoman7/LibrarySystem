@@ -3,6 +3,7 @@ package com.library.data.repository.impl;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.library.data.model.Book;
 import com.library.data.repository.BookRepository;
+import com.library.data.util.DataPathResolver;
 import com.library.data.util.JsonFileHandler;
 
 import java.util.List;
@@ -11,7 +12,7 @@ import java.util.stream.Collectors;
 
 public class BookRepositoryImpl implements BookRepository {
 
-    private static final String FILE_PATH = "data/books.json";
+    private static final String FILE_PATH = DataPathResolver.resolve("books.json");
     private final JsonFileHandler<Book> handler;
 
     public BookRepositoryImpl() {

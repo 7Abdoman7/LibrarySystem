@@ -2,13 +2,14 @@ package com.library.controller;
 
 import com.library.data.model.Book;
 import com.library.dto.BookDTO;
-import com.library.service.AuthorService;
+import com.library.exception.InvalidBookInventoryException;
 import com.library.service.BookService;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -37,14 +38,12 @@ public class BooksController {
     @FXML private TextField fieldYear;
     @FXML private TextField fieldCopies;
 
-    private BookService      bookService;
-    private AuthorService    authorService;
+    private BookService bookService;
     private ObservableList<BookDTO> masterList;
     private BookDTO editingBook = null;
 
-    public void init(BookService bookService, AuthorService authorService) {
-        this.bookService   = bookService;
-        this.authorService = authorService;
+    public void init(BookService bookService) {
+        this.bookService = bookService;
 
         colIsbn.setCellValueFactory(  d -> new SimpleStringProperty(d.getValue().getIsbn()));
         colTitle.setCellValueFactory( d -> new SimpleStringProperty(d.getValue().getTitle()));
@@ -98,7 +97,7 @@ public class BooksController {
         fieldIsbn.setText(book.getIsbn());
         fieldGenre.setText(book.getGenre());
         fieldYear.setText(String.valueOf(book.getPublishedYear()));
-        fieldCopies.setText(String.valueOf(book.getAvailableCopies()));
+        fieldCopies.setText(String.valueOf(book.getTotalCopies()));
         bookForm.setVisible(true);
         bookForm.setManaged(true);
     }
@@ -119,21 +118,28 @@ public class BooksController {
                         .build();
                 bookService.addBook(b);
             } else {
+                int borrowedCopies = editingBook.getTotalCopies() - editingBook.getAvailableCopies();
+                if (copies < borrowedCopies) {
+                    throw new InvalidBookInventoryException(editingBook.getId(), borrowedCopies, copies);
+                }
                 Book b = Book.builder()
                         .id(editingBook.getId())
                         .isbn(fieldIsbn.getText().trim())
                         .title(fieldTitle.getText().trim())
+                        .authorId(editingBook.getAuthorId())
                         .genre(fieldGenre.getText().trim())
                         .publishedYear(year)
                         .totalCopies(copies)
-                        .availableCopies(copies)
+                        .availableCopies(copies - borrowedCopies)
                         .build();
                 bookService.updateBook(b);
             }
             cancelForm();
             refresh();
         } catch (NumberFormatException ex) {
-            // TODO: show error label
+            showError("Published year and total copies must be valid numbers.");
+        } catch (InvalidBookInventoryException ex) {
+            showError(ex.getMessage());
         }
     }
 
@@ -178,5 +184,12 @@ public class BooksController {
     private void clearForm() {
         fieldTitle.clear(); fieldIsbn.clear();
         fieldGenre.clear(); fieldYear.clear(); fieldCopies.clear();
+    }
+
+    private void showError(String message) {
+        Alert alert = new Alert(AlertType.ERROR);
+        alert.setHeaderText("Unable to save book");
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

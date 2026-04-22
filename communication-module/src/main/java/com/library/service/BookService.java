@@ -74,9 +74,11 @@ public class BookService {
                 .id(book.getId())
                 .isbn(book.getIsbn())
                 .title(book.getTitle())
+                .authorId(book.getAuthorId())
                 .authorName(authorName)
                 .genre(book.getGenre())
                 .publishedYear(book.getPublishedYear())
+                .totalCopies(book.getTotalCopies())
                 .availableCopies(book.getAvailableCopies())
                 .build();
     }

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.library.data.model.Loan;
 import com.library.data.model.Loan.LoanStatus;
 import com.library.data.repository.LoanRepository;
+import com.library.data.util.DataPathResolver;
 import com.library.data.util.JsonFileHandler;
 
 import java.util.List;
@@ -12,7 +13,7 @@ import java.util.stream.Collectors;
 
 public class LoanRepositoryImpl implements LoanRepository {
 
-    private static final String FILE_PATH = "data/loans.json";
+    private static final String FILE_PATH = DataPathResolver.resolve("loans.json");
     private final JsonFileHandler<Loan> handler;
 
     public LoanRepositoryImpl() {

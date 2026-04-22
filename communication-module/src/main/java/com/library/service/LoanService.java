@@ -10,6 +10,7 @@ import com.library.dto.LoanDTO;
 import com.library.exception.BookNotFoundException;
 import com.library.exception.BookUnavailableException;
 import com.library.exception.BorrowLimitExceededException;
+import com.library.exception.UserNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -45,6 +46,9 @@ public class LoanService {
     }
 
     public LoanDTO borrowBook(String userId, String bookId) {
+        userRepository.findById(userId)
+                .orElseThrow(() -> new UserNotFoundException(userId));
+
         long activeLoans = loanRepository.countActiveByUserId(userId);
         if (activeLoans >= MAX_BORROW_LIMIT) {
             throw new BorrowLimitExceededException(userId, MAX_BORROW_LIMIT);
@@ -99,8 +103,9 @@ public class LoanService {
     }
 
     public List<LoanDTO> getActiveLoans() {
-        return loanRepository.findByStatus(LoanStatus.ACTIVE).stream()
+        return loanRepository.findAll().stream()
                 .map(this::toDTO)
+                .filter(loan -> loan.getStatus() == LoanStatus.ACTIVE)
                 .collect(Collectors.toList());
     }
 
@@ -128,7 +133,17 @@ public class LoanService {
                 .borrowDate(loan.getBorrowDate())
                 .dueDate(loan.getDueDate())
                 .returnDate(loan.getReturnDate())
-                .status(loan.getStatus())
+                .status(resolveStatus(loan))
                 .build();
+    }
+
+    private LoanStatus resolveStatus(Loan loan) {
+        if (loan.getStatus() == LoanStatus.RETURNED || loan.getReturnDate() != null) {
+            return LoanStatus.RETURNED;
+        }
+        if (loan.getDueDate() != null && loan.getDueDate().isBefore(LocalDate.now())) {
+            return LoanStatus.OVERDUE;
+        }
+        return LoanStatus.ACTIVE;
     }
 }

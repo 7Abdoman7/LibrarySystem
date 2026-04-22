@@ -1,9 +1,6 @@
 package com.library.controller;
 
-import com.library.data.repository.impl.BookRepositoryImpl;
-import com.library.data.repository.impl.AuthorRepositoryImpl;
-import com.library.data.repository.impl.UserRepositoryImpl;
-import com.library.data.repository.impl.LoanRepositoryImpl;
+import com.library.app.LibraryContext;
 import com.library.service.BookService;
 import com.library.service.AuthorService;
 import com.library.service.UserService;
@@ -38,15 +35,11 @@ public class MainController {
     private Button activeNavButton;
 
     public MainController() {
-        BookRepositoryImpl  bookRepo   = new BookRepositoryImpl();
-        AuthorRepositoryImpl authorRepo = new AuthorRepositoryImpl();
-        UserRepositoryImpl  userRepo   = new UserRepositoryImpl();
-        LoanRepositoryImpl  loanRepo   = new LoanRepositoryImpl();
-
-        this.bookService   = new BookService(bookRepo, authorRepo);
-        this.authorService = new AuthorService(authorRepo);
-        this.userService   = new UserService(userRepo);
-        this.loanService   = new LoanService(loanRepo, bookRepo, userRepo);
+        LibraryContext context = new LibraryContext();
+        this.bookService = context.getBookService();
+        this.authorService = context.getAuthorService();
+        this.userService = context.getUserService();
+        this.loanService = context.getLoanService();
     }
 
     @FXML
@@ -70,7 +63,7 @@ public class MainController {
         activateNav(btnBooks);
         loadPage("/com/library/fxml/books.fxml", ctrl -> {
             if (ctrl instanceof BooksController bc) {
-                bc.init(bookService, authorService);
+                bc.init(bookService);
             }
         });
     }
