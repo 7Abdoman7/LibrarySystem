@@ -1,85 +1,180 @@
 package com.library.data.repository.impl;
 
-import com.fasterxml.jackson.core.type.TypeReference;
+import com.library.data.db.DatabaseManager;
 import com.library.data.model.Book;
 import com.library.data.repository.BookRepository;
-import com.library.data.util.DataPathResolver;
-import com.library.data.util.JsonFileHandler;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
+/**
+ * SQLite-backed implementation of {@link BookRepository}.
+ * All operations use the shared JDBC connection from {@link DatabaseManager}.
+ */
 public class BookRepositoryImpl implements BookRepository {
 
-    private static final String FILE_PATH = DataPathResolver.resolve("books.json");
-    private final JsonFileHandler<Book> handler;
+    private static final Logger log = LoggerFactory.getLogger(BookRepositoryImpl.class);
 
-    public BookRepositoryImpl() {
-        this.handler = new JsonFileHandler<>(FILE_PATH, new TypeReference<>() {});
+    private Connection conn() {
+        return DatabaseManager.getInstance().getConnection();
     }
+
+    // -------------------------------------------------------------------------
+    // Mapping helper
+    // -------------------------------------------------------------------------
+
+    private Book mapRow(ResultSet rs) throws SQLException {
+        return Book.builder()
+                .id(rs.getString("id"))
+                .isbn(rs.getString("isbn"))
+                .title(rs.getString("title"))
+                .authorId(rs.getString("author_id"))
+                .genre(rs.getString("genre"))
+                .publishedYear(rs.getInt("published_year"))
+                .totalCopies(rs.getInt("total_copies"))
+                .availableCopies(rs.getInt("available_copies"))
+                .build();
+    }
+
+    // -------------------------------------------------------------------------
+    // CRUD
+    // -------------------------------------------------------------------------
 
     @Override
     public void save(Book book) {
-        List<Book> books = handler.readAll();
-        books.add(book);
-        handler.writeAll(books);
+        String sql = """
+            INSERT INTO books (id, isbn, title, author_id, genre,
+                               published_year, total_copies, available_copies)
+            VALUES (?,?,?,?,?,?,?,?)""";
+        try (PreparedStatement ps = conn().prepareStatement(sql)) {
+            ps.setString(1, book.getId());
+            ps.setString(2, book.getIsbn());
+            ps.setString(3, book.getTitle());
+            ps.setString(4, book.getAuthorId());
+            ps.setString(5, book.getGenre());
+            ps.setInt(6, book.getPublishedYear());
+            ps.setInt(7, book.getTotalCopies());
+            ps.setInt(8, book.getAvailableCopies());
+            ps.executeUpdate();
+            log.debug("Saved book: {}", book.getId());
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to save book: " + book.getId(), e);
+        }
     }
 
     @Override
     public Optional<Book> findById(String id) {
-        return handler.readAll().stream()
-                .filter(b -> b.getId().equals(id))
-                .findFirst();
+        String sql = "SELECT * FROM books WHERE id = ?";
+        try (PreparedStatement ps = conn().prepareStatement(sql)) {
+            ps.setString(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? Optional.of(mapRow(rs)) : Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to find book by id: " + id, e);
+        }
     }
 
     @Override
     public List<Book> findAll() {
-        return handler.readAll();
+        String sql = "SELECT * FROM books ORDER BY title";
+        try (PreparedStatement ps = conn().prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            List<Book> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRow(rs));
+            return list;
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to fetch all books", e);
+        }
     }
 
     @Override
-    public void update(Book updated) {
-        List<Book> books = handler.readAll().stream()
-                .map(b -> b.getId().equals(updated.getId()) ? updated : b)
-                .collect(Collectors.toList());
-        handler.writeAll(books);
+    public void update(Book book) {
+        String sql = """
+            UPDATE books SET isbn = ?, title = ?, author_id = ?, genre = ?,
+                             published_year = ?, total_copies = ?, available_copies = ?
+            WHERE id = ?""";
+        try (PreparedStatement ps = conn().prepareStatement(sql)) {
+            ps.setString(1, book.getIsbn());
+            ps.setString(2, book.getTitle());
+            ps.setString(3, book.getAuthorId());
+            ps.setString(4, book.getGenre());
+            ps.setInt(5, book.getPublishedYear());
+            ps.setInt(6, book.getTotalCopies());
+            ps.setInt(7, book.getAvailableCopies());
+            ps.setString(8, book.getId());
+            ps.executeUpdate();
+            log.debug("Updated book: {}", book.getId());
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to update book: " + book.getId(), e);
+        }
     }
 
     @Override
     public void deleteById(String id) {
-        List<Book> books = handler.readAll().stream()
-                .filter(b -> !b.getId().equals(id))
-                .collect(Collectors.toList());
-        handler.writeAll(books);
+        try (PreparedStatement ps = conn().prepareStatement(
+                "DELETE FROM books WHERE id = ?")) {
+            ps.setString(1, id);
+            ps.executeUpdate();
+            log.debug("Deleted book: {}", id);
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to delete book: " + id, e);
+        }
     }
+
+    // -------------------------------------------------------------------------
+    // Domain-specific queries
+    // -------------------------------------------------------------------------
 
     @Override
     public List<Book> findByGenre(String genre) {
-        return handler.readAll().stream()
-                .filter(b -> genre.equalsIgnoreCase(b.getGenre()))
-                .collect(Collectors.toList());
+        String sql = "SELECT * FROM books WHERE LOWER(genre) = LOWER(?) ORDER BY title";
+        return queryList(sql, genre);
     }
 
     @Override
     public List<Book> findByAuthorId(String authorId) {
-        return handler.readAll().stream()
-                .filter(b -> authorId.equals(b.getAuthorId()))
-                .collect(Collectors.toList());
+        String sql = "SELECT * FROM books WHERE author_id = ? ORDER BY title";
+        return queryList(sql, authorId);
     }
 
     @Override
     public List<Book> findAvailable() {
-        return handler.readAll().stream()
-                .filter(b -> b.getAvailableCopies() > 0)
-                .collect(Collectors.toList());
+        String sql = "SELECT * FROM books WHERE available_copies > 0 ORDER BY title";
+        try (PreparedStatement ps = conn().prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            List<Book> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRow(rs));
+            return list;
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to fetch available books", e);
+        }
     }
 
     @Override
     public List<Book> searchByTitle(String titleKeyword) {
-        String kw = titleKeyword.toLowerCase();
-        return handler.readAll().stream()
-                .filter(b -> b.getTitle().toLowerCase().contains(kw))
-                .collect(Collectors.toList());
+        String sql = "SELECT * FROM books WHERE LOWER(title) LIKE LOWER(?) ORDER BY title";
+        return queryList(sql, "%" + titleKeyword + "%");
+    }
+
+    // -------------------------------------------------------------------------
+    // Private utility
+    // -------------------------------------------------------------------------
+
+    private List<Book> queryList(String sql, String param) {
+        try (PreparedStatement ps = conn().prepareStatement(sql)) {
+            ps.setString(1, param);
+            try (ResultSet rs = ps.executeQuery()) {
+                List<Book> list = new ArrayList<>();
+                while (rs.next()) list.add(mapRow(rs));
+                return list;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Query failed: " + sql, e);
+        }
     }
 }

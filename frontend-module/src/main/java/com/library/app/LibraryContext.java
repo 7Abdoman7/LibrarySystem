@@ -1,5 +1,6 @@
 package com.library.app;
 
+import com.library.data.db.DatabaseSeeder;
 import com.library.data.repository.impl.AuthorRepositoryImpl;
 import com.library.data.repository.impl.BookRepositoryImpl;
 import com.library.data.repository.impl.LoanRepositoryImpl;
@@ -11,6 +12,7 @@ import com.library.service.UserService;
 
 /**
  * Creates and holds the application's shared services.
+ * On construction the SQLite database is initialised (schema + seed data if needed).
  */
 public class LibraryContext {
 
@@ -20,6 +22,9 @@ public class LibraryContext {
     private final LoanService loanService;
 
     public LibraryContext() {
+        // Ensure the DB exists, tables are created, and seed data is loaded on first run
+        DatabaseSeeder.seedIfNeeded();
+
         BookRepositoryImpl bookRepository = new BookRepositoryImpl();
         AuthorRepositoryImpl authorRepository = new AuthorRepositoryImpl();
         UserRepositoryImpl userRepository = new UserRepositoryImpl();
